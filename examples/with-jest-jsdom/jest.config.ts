@@ -11,6 +11,10 @@ export default {
 
   // (Optional) Add suppor for TypeScript in Jest.
   transform: {
-    '^.+\\.tsx?$': '@swc/jest',
+    '^.+\\.(js|ts)x?$': '@swc/jest',
   },
+  // Transform ESM-only until-async package.
+  transformIgnorePatterns: [
+    '../../node_modules/.pnpm/(?!(until-async)@)',
+  ],
 } satisfies Config

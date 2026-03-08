@@ -1,16 +1,17 @@
 {
   "name": "with-playwright",
+  "type": "module",
   "scripts": {
     "dev": "web-dev-server --root-dir ./app --node-resolve --watch",
     "test": "playwright test",
     "postinstall": "pnpm exec playwright install"
   },
   "devDependencies": {
-    "@msw/playwright": "^0.4.2",
-    "@playwright/test": "^1.55.0",
+    "@msw/playwright": "^0.6.5",
+    "@playwright/test": "^1.58.2",
     "@web/dev-server": "^0.2.1",
-    "msw": "2.11.2",
-    "playwright": "^1.55.0",
+    "msw": "2.12.10",
+    "playwright": "^1.58.2",
     "typescript": "^5.0.4"
   },
   "msw": {

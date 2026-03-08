@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test'
-import { test } from './playwright.utils.js'
+import { test } from './playwright.setup.js'
 
 test('receives a mocked response to a REST API request', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' })
