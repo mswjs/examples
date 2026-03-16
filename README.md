@@ -14,7 +14,7 @@ A collection of usage examples of [Mock Service Worker](https://github.com/mswjs
 
 ### Test frameworks
 
-- Cypress
+- [Cypress](./examples/with-cypress)
 - [Jest](./examples/with-jest)
 - [Jest (JSDOM)](./examples/with-jest-jsdom)
 - [Karma](./examples/with-karma)
