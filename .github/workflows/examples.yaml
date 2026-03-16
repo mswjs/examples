@@ -7,6 +7,20 @@ on:
   workflow_dispatch:
 
 jobs:
+  cypress:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.3
+      - run: pnpm install --filter with-cypress
+      - run: pnpm test --filter with-cypress
+      - run: pnpm --filter with-cypress run test:types
+
   angular:
     runs-on: ubuntu-latest
     steps:
