@@ -1,0 +1,41 @@
+name: setup
+description: Set up pnpm and Node.js, restore the pnpm store, and install the dependencies of a single example.
+
+inputs:
+  filter:
+    description: Name of the workspace package to install the dependencies for.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    # pnpm version is read from the "packageManager" field in package.json.
+    - name: Set up pnpm
+      uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+    - name: Set up Node.js
+      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version-file: .node-version
+
+    - name: Get pnpm store path
+      id: pnpm-store
+      shell: bash
+      run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+    # The built-in caching of "setup-node" and "pnpm/action-setup" keys the store
+    # only by OS and lockfile. Each job installs a different subset of the workspace,
+    # so the store has to be cached per example.
+    - name: Cache pnpm store
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ steps.pnpm-store.outputs.path }}
+        key: pnpm-store-${{ runner.os }}-${{ runner.arch }}-${{ inputs.filter }}-${{ hashFiles('pnpm-lock.yaml') }}
+        restore-keys: |
+          pnpm-store-${{ runner.os }}-${{ runner.arch }}-${{ inputs.filter }}-
+
+    - name: Install dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile --filter "$FILTER"
+      env:
+        FILTER: ${{ inputs.filter }}

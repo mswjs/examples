@@ -1,13 +1,21 @@
-import { server } from './mocks/node.js'
+import { network } from 'virtual:msw'
+import { handlers } from './mocks/handlers.js'
 
-beforeAll(() => {
-  server.listen()
+beforeAll(async () => {
+  network.configure({
+    handlers,
+    context: {
+      quiet: true,
+    },
+  })
+
+  await network.enable()
 })
 
 afterEach(() => {
-  server.resetHandlers()
+  network.resetHandlers()
 })
 
-afterAll(() => {
-  server.close()
+afterAll(async () => {
+  await network.disable()
 })

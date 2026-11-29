@@ -1,2 +1,11 @@
 packages:
   - 'examples/*'
+allowBuilds:
+  '@parcel/watcher': false
+  '@sveltejs/kit': true
+  '@swc/core': true
+  cypress: true
+  esbuild: true
+  lmdb: false
+  msgpackr-extract: false
+  msw: true

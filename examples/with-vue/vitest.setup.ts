@@ -1,14 +1,22 @@
 import { beforeAll, afterEach, afterAll } from 'vitest'
-import { server } from './src/mocks/node'
+import { network } from 'virtual:msw'
+import { handlers } from './src/mocks/handlers'
 
-beforeAll(() => {
-  server.listen()
+beforeAll(async () => {
+  network.configure({
+    handlers,
+    context: {
+      quiet: true,
+    },
+  })
+
+  await network.enable()
 })
 
 afterEach(() => {
-  server.resetHandlers()
+  network.resetHandlers()
 })
 
-afterAll(() => {
-  server.close()
+afterAll(async () => {
+  await network.disable()
 })

@@ -1,10 +1,17 @@
 <script lang="ts">
-  export let data;
+  import { onMount } from 'svelte';
+  import type { PageProps } from './$types';
 
-  let movies: Array<{ title: string; id: string }>;
+  interface Movie {
+    id: string;
+    title: string;
+  }
 
-  function handleFetchMovies() {
-    fetch('/graphql', {
+  let { data }: PageProps = $props();
+  let movies = $state<Array<Movie>>([]);
+
+  onMount(async () => {
+    const response = await fetch('http://localhost/api/graphql', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -19,21 +26,17 @@
           }
         `
       })
-    })
-      .then((response) => response.json())
-      .then((response) => (movies = response.data.movies));
-  }
+    });
+    const result: { data: { movies: Array<Movie> } } = await response.json();
+
+    movies = result.data.movies;
+  });
 </script>
 
 <p>Hello, {data.user.firstName}!</p>
 
-<div>
-  {#if movies}
-    <ul id="movies">
-      {#each movies as movie}
-        <li>{movie.title}</li>
-      {/each}
-    </ul>
-  {/if}
-  <button on:click={handleFetchMovies}>Fetch movies</button>
-</div>
+<ul>
+  {#each movies as movie (movie.id)}
+    <li>{movie.title}</li>
+  {/each}
+</ul>

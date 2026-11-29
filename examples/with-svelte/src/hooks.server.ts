@@ -1,7 +1,7 @@
-import { dev } from '$app/environment';
+if (import.meta.env.DEV) {
+  const { network } = await import('virtual:msw');
+  const { handlers } = await import('./mocks/handlers');
 
-if (dev) {
-  const { server } = await import('./mocks/node');
-
-  server.listen();
+  network.configure({ handlers });
+  await network.enable();
 }

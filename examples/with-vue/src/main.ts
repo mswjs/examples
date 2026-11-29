@@ -3,20 +3,16 @@ import App from './App.vue'
 
 import './assets/main.css'
 
-async function prepareApp() {
-  if (
-    process.env.NODE_ENV === 'development' ||
-    process.env.NODE_ENV === 'test'
-  ) {
-    const { worker } = await import('./mocks/browser')
-    return worker.start()
-  }
+async function enableMocking() {
+  if (import.meta.env.DEV) {
+    const { network } = await import('virtual:msw')
+    const { handlers } = await import('./mocks/handlers')
 
-  return Promise.resolve()
+    network.configure({ handlers })
+    await network.enable()
+  }
 }
 
-const app = createApp(App)
+await enableMocking()
 
-prepareApp().then(() => {
-  app.mount('#app')
-})
+createApp(App).mount('#app')

@@ -1,13 +1,16 @@
-import { http, graphql, HttpResponse } from 'msw';
+import { http, HttpResponse } from 'msw';
+import { graphql } from 'msw/graphql';
+
+const api = graphql.link('http://localhost/api/graphql');
 
 export const handlers = [
-  http.get('https://api.example.com/user', () => {
+  http.get('http://localhost/api/user', () => {
     return HttpResponse.json({
       firstName: 'John',
       lastName: 'Maverick'
     });
   }),
-  graphql.query('ListMovies', () => {
+  api.query('ListMovies', () => {
     return HttpResponse.json({
       data: {
         movies: [

@@ -1,20 +1,17 @@
-/**
- * @vitest-environment node
- */
+// @vitest-environment node
 
 it('fetches the user info', async () => {
-  const response = await fetch('https://api.example.com/user')
+  const response = await fetch('http://localhost/api/user')
 
-  expect(response.status).toBe(200)
-  expect(response.statusText).toBe('OK')
-  expect(await response.json()).toEqual({
+  expect.soft(response.ok).toBe(true)
+  await expect(response.json()).resolves.toEqual({
     firstName: 'John',
     lastName: 'Maverick',
   })
 })
 
 it('fetches the list of movies', async () => {
-  const response = await fetch('https://api.example.com/graphql', {
+  const response = await fetch('http://localhost/api/graphql', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -30,9 +27,8 @@ it('fetches the list of movies', async () => {
     }),
   })
 
-  expect(response.status).toBe(200)
-  expect(response.statusText).toBe('OK')
-  expect(await response.json()).toEqual({
+  expect.soft(response.ok).toBe(true)
+  await expect(response.json()).resolves.toEqual({
     data: {
       movies: [
         {

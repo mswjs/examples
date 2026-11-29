@@ -1,17 +1,7 @@
-import { dev } from '$app/environment';
+if (import.meta.env.DEV) {
+  const { network } = await import('virtual:msw');
+  const { handlers } = await import('./mocks/handlers');
 
-if (dev) {
-  const { worker } = await import('./mocks/browser');
-
-  await worker.start({
-    onUnhandledRequest(request, print) {
-      // Do not warn on unhandled internal Svelte requests.
-      // Those are not meant to be mocked.
-      if (request.url.includes('svelte')) {
-        return;
-      }
-
-      print.warning();
-    }
-  });
+  network.configure({ handlers });
+  await network.enable();
 }
