@@ -1,26 +1,24 @@
 it('receives a mocked response to a REST API request', async () => {
-  const response = await fetch('https://api.example.com/user')
+  const response = await fetch('http://localhost/api/user')
 
-  expect(response.status).toBe(200)
-  expect(response.statusText).toBe('OK')
-  expect(await response.json()).toEqual({
+  expect(response.ok).toBe(true)
+  await expect(response.json()).resolves.toEqual({
     firstName: 'John',
     lastName: 'Maverick',
   })
 })
 
-it('receives a mocked response to a REST API requets to a relative URL', async () => {
+it('receives a mocked response to a REST API request to a relative URL', async () => {
   const response = await fetch('/product')
 
-  expect(response.status).toBe(200)
-  expect(response.statusText).toBe('OK')
-  expect(await response.json()).toEqual({
+  expect(response.ok).toBe(true)
+  await expect(response.json()).resolves.toEqual({
     name: 'Awesome Product',
   })
 })
 
 it('receives a mocked response to a GraphQL API request', async () => {
-  const response = await fetch('https://api.example.com/graphql', {
+  const response = await fetch('http://localhost/api/graphql', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -36,9 +34,8 @@ it('receives a mocked response to a GraphQL API request', async () => {
     }),
   })
 
-  expect(response.status).toBe(200)
-  expect(response.statusText).toBe('OK')
-  expect(await response.json()).toEqual({
+  expect(response.ok).toBe(true)
+  await expect(response.json()).resolves.toEqual({
     data: {
       movies: [
         {

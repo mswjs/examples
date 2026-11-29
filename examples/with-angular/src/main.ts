@@ -1,20 +1,16 @@
-import { bootstrapApplication } from '@angular/platform-browser'
 import { isDevMode } from '@angular/core'
-import { provideHttpClient } from '@angular/common/http'
+import { bootstrapApplication } from '@angular/platform-browser'
+import { App } from './app/app'
+import { appConfig } from './app/app.config'
 
-import { AppComponent } from './app/app.component'
-
-async function prepareApp() {
-  if (isDevMode()) {
-    const { worker } = await import('./mocks/browser')
-    return worker.start()
+async function enableMocking() {
+  if (!isDevMode()) {
+    return
   }
 
-  return Promise.resolve()
+  const { worker } = await import('./mocks/browser')
+  await worker.start()
 }
 
-prepareApp().then(() => {
-  bootstrapApplication(AppComponent, {
-    providers: [provideHttpClient()],
-  })
-})
+await enableMocking()
+await bootstrapApplication(App, appConfig)

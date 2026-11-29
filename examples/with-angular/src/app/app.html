@@ -1,0 +1,13 @@
+@if (user$ | async; as user) {
+  <p>Hello, {{ user.firstName }}!</p>
+}
+
+@if (movies().length > 0) {
+  <ul>
+    @for (movie of movies(); track movie.title) {
+      <li>{{ movie.title }}</li>
+    }
+  </ul>
+}
+
+<button (click)="fetchMovies()">Fetch movies</button>

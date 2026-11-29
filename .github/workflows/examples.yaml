@@ -6,147 +6,167 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  vite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up environment
+        uses: ./.github/actions/setup
+        with:
+          filter: with-vite
+
+      - name: Install Playwright system dependencies
+        run: pnpm --filter with-vite exec playwright install-deps chromium
+
+      - name: Unit tests
+        run: pnpm --filter with-vite test:unit
+
+      - name: Component tests
+        run: pnpm --filter with-vite test:component
+
+      - name: E2E tests
+        run: pnpm --filter with-vite test:e2e
+
   angular:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 20
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 9.15.3
-      - run: pnpm install --filter with-angular
-      - name: Integration tests
-        run: pnpm test:integration
-        working-directory: ./examples/with-angular
-      - name: E2E tests
-        run: pnpm test:e2e
-        working-directory: ./examples/with-angular
+          persist-credentials: false
 
-  remix:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Set up environment
+        uses: ./.github/actions/setup
         with:
-          node-version: 20
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 9.15.3
-      - run: pnpm install --filter with-remix
+          filter: with-angular
+
+      - name: Integration tests
+        run: pnpm --filter with-angular test:integration
+
       - name: E2E tests
-        run: pnpm test:e2e
-        working-directory: ./examples/with-remix
+        run: pnpm --filter with-angular test:e2e
 
   svelte:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 20
-      - uses: pnpm/action-setup@v4
+          persist-credentials: false
+
+      - name: Set up environment
+        uses: ./.github/actions/setup
         with:
-          version: 9.15.3
-      - run: pnpm install --filter with-svelte
+          filter: with-svelte
+
+      - name: Install Playwright system dependencies
+        run: pnpm --filter with-svelte exec playwright install-deps chromium
+
       - name: E2E tests
-        run: pnpm test:e2e
-        working-directory: ./examples/with-svelte
+        run: pnpm --filter with-svelte test:e2e
 
   vue:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 20
-      - uses: pnpm/action-setup@v4
+          persist-credentials: false
+
+      - name: Set up environment
+        uses: ./.github/actions/setup
         with:
-          version: 9.15.3
-      - run: pnpm install --filter with-vue
+          filter: with-vue
+
+      - name: Install Playwright system dependencies
+        run: pnpm --filter with-vue exec playwright install-deps chromium
+
       - name: Integration tests
-        run: pnpm test:integration
-        working-directory: ./examples/with-vue
+        run: pnpm --filter with-vue test:integration
+
       - name: E2E tests
-        run: pnpm test:e2e
-        working-directory: ./examples/with-vue
+        run: pnpm --filter with-vue test:e2e
 
   jest:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 20
-      - uses: pnpm/action-setup@v4
+          persist-credentials: false
+
+      - name: Set up environment
+        uses: ./.github/actions/setup
         with:
-          version: 9.15.3
-      - run: pnpm install --filter with-jest
-      - run: pnpm test --filter with-jest
+          filter: with-jest
+
+      - name: Tests
+        run: pnpm --filter with-jest test
 
   jest-jsdom:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 20
-      - uses: pnpm/action-setup@v4
+          persist-credentials: false
+
+      - name: Set up environment
+        uses: ./.github/actions/setup
         with:
-          version: 9.15.3
-      - run: pnpm install --filter with-jest-jsdom
-      - run: pnpm test --filter with-jest-jsdom
+          filter: with-jest-jsdom
+
+      - name: Tests
+        run: pnpm --filter with-jest-jsdom test
 
   vitest:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 20
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 9.15.3
-      - run: pnpm install --filter with-vitest
-      - run: pnpm test --filter with-vitest
+          persist-credentials: false
 
-  vitest-cjs:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Set up environment
+        uses: ./.github/actions/setup
         with:
-          node-version: 20
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 9.15.3
-      - run: pnpm install --filter with-vitest-cjs
-      - run: pnpm test --filter with-vitest-cjs
+          filter: with-vitest
 
-  playwright:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 9.15.3
-      - run: pnpm install --filter with-playwright
-      - run: pnpm test --filter with-playwright
+      - name: Tests
+        run: pnpm --filter with-vitest test
 
   karma:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 20
-      - uses: pnpm/action-setup@v4
+          persist-credentials: false
+
+      - name: Set up environment
+        uses: ./.github/actions/setup
         with:
-          version: 9.15.3
-      - run: pnpm install --filter with-karma
-      - run: pnpm test --filter with-karma
+          filter: with-karma
+
+      - name: Tests
+        run: pnpm --filter with-karma test

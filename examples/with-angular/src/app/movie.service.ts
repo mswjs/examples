@@ -1,6 +1,6 @@
-import { Injectable } from '@angular/core'
+import { Injectable, inject } from '@angular/core'
 import { HttpClient } from '@angular/common/http'
-import { Movie } from './models'
+import { type Movie } from './models'
 
 interface GraphQLResponse<T> {
   data?: T
@@ -10,24 +10,19 @@ interface GraphQLResponse<T> {
   providedIn: 'root',
 })
 export class MovieService {
-  constructor(private http: HttpClient) {}
+  private readonly http = inject(HttpClient)
 
   listMovies() {
     return this.http.post<GraphQLResponse<{ movies: Array<Movie> }>>(
-      '/movies',
-      JSON.stringify({
-        query: `
-        query ListMovies {
-          movies {
-            title
-          }
-        }
-      `,
-      }),
+      'http://localhost/api/graphql',
       {
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        query: `
+          query ListMovies {
+            movies {
+              title
+            }
+          }
+        `,
       },
     )
   }

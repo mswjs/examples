@@ -1,12 +1,9 @@
-import type { PlaywrightTestConfig } from '@playwright/test';
+import { defineConfig } from '@playwright/test';
 
-const config: PlaywrightTestConfig = {
+export default defineConfig({
   webServer: {
-    command: 'pnpm dev --port 4272',
+    command: 'vite dev --port 4272 --strictPort',
     port: 4272
   },
-  testDir: './e2e',
-  testMatch: /(.+\.)?(test|spec)\.[jt]s/
-};
-
-export default config;
+  testDir: './e2e'
+});

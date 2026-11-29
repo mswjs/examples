@@ -7,8 +7,13 @@
 ## General
 
 - Describe the network behavior in [`src/mocks/handlers.ts`](./src/mocks/handlers.ts).
+- Add the `msw()` plugin from `msw/vite` to [`vite.config.ts`](./vite.config.ts). The plugin serves the worker script and provides the `virtual:msw` module, so there is no need to generate the worker script manually.
 
 ## Client-side
 
-1. Create [`src/mocks/browser.ts`](./src/mocks/browser.ts) and configure the `worker` instance.
-1. In [`src/main.ts`](./src/main.ts), start the worker instance. Defer your application's rendering by implementing a `prepareApp()` function.
+In [`src/main.ts`](./src/main.ts), import `network` from `virtual:msw`, configure it with the request handlers, and enable it before mounting the application. Guard the setup with `import.meta.env.DEV` to keep it out of the production build.
+
+## Tests
+
+- **Integration tests** ([`src/App.spec.ts`](./src/App.spec.ts)) run in Vitest. The network is enabled in [`vitest.setup.ts`](./vitest.setup.ts) using the same `virtual:msw` module.
+- **End-to-end tests** ([`e2e/app.test.ts`](./e2e/app.test.ts)) run in Playwright against the development server, where the application enables the mocking by itself.

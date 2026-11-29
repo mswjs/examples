@@ -6,20 +6,14 @@
 
 ## Key points
 
-### 1. Generate the worker script
+### 1. Bundle the tests with Vite
 
-```sh
-npx msw init ./test
-```
+Install [`karma-vite`](https://github.com/credred/karma-vite) and add it to `plugins` and `frameworks` in [`karma.conf.js`](./karma.conf.js). List the test files with `type: 'module'` so they are served through Vite.
 
-### 2. Configure Karma
+### 2. Add the MSW plugin
 
-#### Specify the base path
+In [`karma.conf.js`](./karma.conf.js), add the `msw()` plugin from `msw/vite` to `vite.config.plugins`. The plugin serves the worker script and provides the `virtual:msw` module, so there is no need to generate the worker script or proxy it manually.
 
-In [`karma.conf.js`](./karma.conf.js), add set the `basePath` property to `./test` (the test directory). This has to be the test runner's base path in order for it to serve the worker script generated in the previous step.
+### 3. Enable mocking in tests
 
-#### Proxy the worker script request
-
-In [`karma.conf.js`](./karma.conf.js), add a `proxies` property and list the `/mockServiceWorker.js` resource path to proxy the worker script generated in the `./test` directory.
-
-This is necessary so that root-level requests to `/mockServiceWorker.js` are resolved relatively to the Karma's prepended `/base/` path prefix.
+In [`test/example.test.js`](./test/example.test.js), import `network` from `virtual:msw`, configure it with the request handlers, and enable it before the tests run.

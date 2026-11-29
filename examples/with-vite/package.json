@@ -1,0 +1,27 @@
+{
+  "name": "with-vite",
+  "type": "module",
+  "scripts": {
+    "dev": "node ./server.js",
+    "test": "pnpm test:unit && pnpm test:component && pnpm test:e2e",
+    "test:unit": "vitest run --project unit",
+    "test:component": "vitest run --project component",
+    "test:e2e": "playwright test",
+    "postinstall": "pnpm exec playwright install"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "@vitest/browser-playwright": "^5.1.2",
+    "msw": "3.0.8",
+    "playwright": "^1.65.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vite-plugin-solid": "^2.11.17",
+    "vitest": "^5.1.2",
+    "vitest-browser-solid": "^1.0.1"
+  },
+  "dependencies": {
+    "solid-js": "^1.9.20"
+  }
+}

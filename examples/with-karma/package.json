@@ -1,21 +1,18 @@
 {
   "name": "with-karma",
+  "type": "module",
   "scripts": {
     "test": "karma start"
   },
   "devDependencies": {
-    "chai": "^4.3.7",
-    "karma": "^6.4.2",
-    "karma-chai": "^0.1.0",
+    "chai": "^6.3.0",
+    "karma": "^6.4.4",
     "karma-chrome-launcher": "^3.2.0",
     "karma-mocha": "^2.0.1",
     "karma-mocha-reporter": "^2.2.5",
-    "karma-webpack": "^5.0.0",
-    "mocha": "^10.2.0",
-    "msw": "2.11.2",
-    "webpack": "^5.81.0"
-  },
-  "msw": {
-    "workerDirectory": "test"
+    "karma-vite": "^1.0.5",
+    "mocha": "^12.0.3",
+    "msw": "3.0.8",
+    "vite": "^8.4.0"
   }
 }
